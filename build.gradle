@@ -50,6 +50,7 @@ repositories {
 			}
 		}
 		filter {
+			includeGroup "net.mezzdev.config"
 			includeGroup "mezz.jei"
 		}
 	}
@@ -145,7 +146,7 @@ def specVersion = "21.1"
 def vendor = "thelm"
 
 group = "thelm.spectrumjei"
-version = "21.1.9.1+fabric"
+version = "21.1.10+fabric"
 
 def archivesName = modName
 base.archivesName = archivesName
@@ -194,7 +195,8 @@ dependencies {
 	modImplementation "com.terraformersmc:modmenu:11.0.3"
 
 	// JEI
-	modImplementation("mezz.jei:jei-1.21.1-fabric:19.44.0.405") {transitive = false}
+	modImplementation("net.mezzdev.config:mezz_config-1.21.1-fabric:0.7.1") {transitive = false}
+	modImplementation("mezz.jei:jei-1.21.1-fabric:19.76.1.484") {transitive = false}
 	include(modImplementation("thelm.jeidrawables:JEIDrawables-Fabric:21.1.7"))
 
 	// Spectrum Included Dependencies
@@ -224,7 +226,7 @@ dependencies {
 	include(modImplementation("thelm.fractaljei:FractalJEI-Fabric:2.0.3"))
 
 	// Spectrum
-	modImplementation "maven.modrinth:spectrum:iFygi3tE"
+	modImplementation "maven.modrinth:spectrum:7Wrr9tm5"
 }
 
 def replacements = [
