@@ -2,6 +2,7 @@ package thelm.spectrumjei;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import org.apache.logging.log4j.LogManager;
@@ -48,6 +49,7 @@ import de.dafuqs.spectrum.registries.SpectrumItems;
 import de.dafuqs.spectrum.registries.SpectrumRecipeTypes;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.gui.builder.IIngredientAcceptor;
 import mezz.jei.api.helpers.IJeiHelpers;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
@@ -274,16 +276,16 @@ public class SpectrumJEI implements IModPlugin {
 
 		registration.addRecipeCatalyst(SpectrumBlocks.RESTOCKING_CHEST, RecipeTypes.CRAFTING);
 
-		registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_BASIC_TOPAZ, PEDESTAL_BASIC);
-		registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_BASIC_AMETHYST, PEDESTAL_BASIC);
-		registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_BASIC_CITRINE, PEDESTAL_BASIC);
+		Consumer<IIngredientAcceptor<?>> basicPedestals = acceptor -> acceptor.
+				addItemLike(SpectrumBlocks.PEDESTAL_BASIC_TOPAZ).
+				addItemLike(SpectrumBlocks.PEDESTAL_BASIC_AMETHYST).
+				addItemLike(SpectrumBlocks.PEDESTAL_BASIC_CITRINE);
+		registration.addRecipeCatalyst(PEDESTAL_BASIC, basicPedestals);
 		registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_ALL_BASIC, PEDESTAL_BASIC, PEDESTAL_SIMPLE);
 		registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_ONYX, PEDESTAL_BASIC, PEDESTAL_SIMPLE, PEDESTAL_ADVANCED);
 		registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_MOONSTONE, PEDESTAL_BASIC, PEDESTAL_SIMPLE, PEDESTAL_ADVANCED, PEDESTAL_COMPLEX);
 		if(SpectrumCommon.CONFIG.canPedestalCraftVanillaRecipes()) {
-			registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_BASIC_TOPAZ, RecipeTypes.CRAFTING);
-			registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_BASIC_AMETHYST, RecipeTypes.CRAFTING);
-			registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_BASIC_CITRINE, RecipeTypes.CRAFTING);
+			registration.addRecipeCatalyst(RecipeTypes.CRAFTING, basicPedestals);
 			registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_ALL_BASIC, RecipeTypes.CRAFTING);
 			registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_ONYX, RecipeTypes.CRAFTING);
 			registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_MOONSTONE, RecipeTypes.CRAFTING);
@@ -291,10 +293,12 @@ public class SpectrumJEI implements IModPlugin {
 		registration.addRecipeCatalyst(SpectrumItems.CRAFTING_TABLET, RecipeTypes.CRAFTING);
 		registration.addRecipeCatalyst(Blocks.ANVIL, ANVIL_CRUSHING);
 		registration.addRecipeCatalyst(SpectrumBlocks.BEDROCK_ANVIL, ANVIL_CRUSHING);
-		registration.addRecipeCatalyst(SpectrumBlocks.STRATINE_FRAGMENT_BLOCK, ANVIL_CRUSHING);
-		registration.addRecipeCatalyst(SpectrumBlocks.PALTAERIA_FRAGMENT_BLOCK, ANVIL_CRUSHING);
-		registration.addRecipeCatalyst(SpectrumBlocks.FUSION_SHRINE_BASALT, FUSION_SHRINE);
-		registration.addRecipeCatalyst(SpectrumBlocks.FUSION_SHRINE_CALCITE, FUSION_SHRINE);
+		registration.addRecipeCatalyst(ANVIL_CRUSHING, acceptor -> acceptor.
+				addItemLike(SpectrumBlocks.STRATINE_FRAGMENT_BLOCK).
+				addItemLike(SpectrumBlocks.PALTAERIA_FRAGMENT_BLOCK));
+		registration.addRecipeCatalyst(FUSION_SHRINE, acceptor -> acceptor.
+				addItemLike(SpectrumBlocks.FUSION_SHRINE_BASALT).
+				addItemLike(SpectrumBlocks.FUSION_SHRINE_CALCITE));
 		registration.addRecipeCatalyst(SpectrumBlocks.ENCHANTER, ENCHANTER, ENCHANTMENT_UPGRADE);
 		registration.addRecipeCatalyst(SpectrumBlocks.POTION_WORKSHOP, POTION_WORKSHOP_BREWING, POTION_WORKSHOP_CRAFTING, POTION_WORKSHOP_REACTING);
 		registration.addRecipeCatalyst(SpectrumItems.MUD_BUCKET, MUD_CONVERTING);
