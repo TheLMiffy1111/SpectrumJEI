@@ -2,6 +2,7 @@ package thelm.spectrumjei;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import org.apache.logging.log4j.LogManager;
@@ -44,6 +45,7 @@ import de.dafuqs.spectrum.registries.SpectrumBlocks;
 import de.dafuqs.spectrum.registries.SpectrumItems;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.gui.builder.IIngredientAcceptor;
 import mezz.jei.api.helpers.IJeiHelpers;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
@@ -261,44 +263,46 @@ public class SpectrumJEI implements IModPlugin {
 			return;
 		}
 
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.RESTOCKING_CHEST), RecipeTypes.CRAFTING);
+		registration.addRecipeCatalyst(SpectrumBlocks.RESTOCKING_CHEST, RecipeTypes.CRAFTING);
 
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_BASIC_TOPAZ), PEDESTAL_BASIC);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_BASIC_AMETHYST), PEDESTAL_BASIC);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_BASIC_CITRINE), PEDESTAL_BASIC);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_ALL_BASIC), PEDESTAL_BASIC, PEDESTAL_SIMPLE);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_ONYX), PEDESTAL_BASIC, PEDESTAL_SIMPLE, PEDESTAL_ADVANCED);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_MOONSTONE), PEDESTAL_BASIC, PEDESTAL_SIMPLE, PEDESTAL_ADVANCED, PEDESTAL_COMPLEX);
+		Consumer<IIngredientAcceptor<?>> basicPedestals = acceptor -> acceptor.
+				addItemLike(SpectrumBlocks.PEDESTAL_BASIC_TOPAZ).
+				addItemLike(SpectrumBlocks.PEDESTAL_BASIC_AMETHYST).
+				addItemLike(SpectrumBlocks.PEDESTAL_BASIC_CITRINE);
+		registration.addRecipeCatalyst(PEDESTAL_BASIC, basicPedestals);
+		registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_ALL_BASIC, PEDESTAL_BASIC, PEDESTAL_SIMPLE);
+		registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_ONYX, PEDESTAL_BASIC, PEDESTAL_SIMPLE, PEDESTAL_ADVANCED);
+		registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_MOONSTONE, PEDESTAL_BASIC, PEDESTAL_SIMPLE, PEDESTAL_ADVANCED, PEDESTAL_COMPLEX);
 		if(SpectrumCommon.CONFIG.canPedestalCraftVanillaRecipes()) {
-			registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_BASIC_TOPAZ), RecipeTypes.CRAFTING);
-			registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_BASIC_AMETHYST), RecipeTypes.CRAFTING);
-			registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_BASIC_CITRINE), RecipeTypes.CRAFTING);
-			registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_ALL_BASIC), RecipeTypes.CRAFTING);
-			registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_ONYX), RecipeTypes.CRAFTING);
-			registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PEDESTAL_MOONSTONE), RecipeTypes.CRAFTING);
+			registration.addRecipeCatalyst(RecipeTypes.CRAFTING, basicPedestals);
+			registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_ALL_BASIC, RecipeTypes.CRAFTING);
+			registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_ONYX, RecipeTypes.CRAFTING);
+			registration.addRecipeCatalyst(SpectrumBlocks.PEDESTAL_MOONSTONE, RecipeTypes.CRAFTING);
 		}
-		registration.addRecipeCatalyst(new ItemStack(SpectrumItems.CRAFTING_TABLET), RecipeTypes.CRAFTING);
-		registration.addRecipeCatalyst(new ItemStack(Blocks.ANVIL), ANVIL_CRUSHING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.BEDROCK_ANVIL), ANVIL_CRUSHING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.STRATINE_FRAGMENT_BLOCK), ANVIL_CRUSHING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.PALTAERIA_FRAGMENT_BLOCK), ANVIL_CRUSHING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.FUSION_SHRINE_BASALT), FUSION_SHRINE);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.FUSION_SHRINE_CALCITE), FUSION_SHRINE);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.ENCHANTER), ENCHANTER, ENCHANTMENT_UPGRADE);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.POTION_WORKSHOP), POTION_WORKSHOP_BREWING, POTION_WORKSHOP_CRAFTING, POTION_WORKSHOP_REACTING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumItems.MUD_BUCKET), MUD_CONVERTING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumItems.LIQUID_CRYSTAL_BUCKET), LIQUID_CRYSTAL_CONVERTING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumItems.MIDNIGHT_SOLUTION_BUCKET), MIDNIGHT_SOLUTION_CONVERTING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumItems.DRAGONROT_BUCKET), DRAGONROT_CONVERTING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.SPIRIT_INSTILLER), SPIRIT_INSTILLER);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.COLOR_PICKER), INK_CONVERTING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.CRYSTALLARIEUM), CRYSTALLARIEUM);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.CINDERHEARTH), CINDERHEARTH, RecipeTypes.BLASTING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.TITRATION_BARREL), TITRATION_BARREL);
+		registration.addRecipeCatalyst(SpectrumItems.CRAFTING_TABLET, RecipeTypes.CRAFTING);
+		registration.addRecipeCatalyst(Blocks.ANVIL, ANVIL_CRUSHING);
+		registration.addRecipeCatalyst(SpectrumBlocks.BEDROCK_ANVIL, ANVIL_CRUSHING);
+		registration.addRecipeCatalyst(ANVIL_CRUSHING, acceptor -> acceptor.
+				addItemLike(SpectrumBlocks.STRATINE_FRAGMENT_BLOCK).
+				addItemLike(SpectrumBlocks.PALTAERIA_FRAGMENT_BLOCK));
+		registration.addRecipeCatalyst(FUSION_SHRINE, acceptor -> acceptor.
+				addItemLike(SpectrumBlocks.FUSION_SHRINE_BASALT).
+				addItemLike(SpectrumBlocks.FUSION_SHRINE_CALCITE));
+		registration.addRecipeCatalyst(SpectrumBlocks.ENCHANTER, ENCHANTER, ENCHANTMENT_UPGRADE);
+		registration.addRecipeCatalyst(SpectrumBlocks.POTION_WORKSHOP, POTION_WORKSHOP_BREWING, POTION_WORKSHOP_CRAFTING, POTION_WORKSHOP_REACTING);
+		registration.addRecipeCatalyst(SpectrumItems.MUD_BUCKET, MUD_CONVERTING);
+		registration.addRecipeCatalyst(SpectrumItems.LIQUID_CRYSTAL_BUCKET, LIQUID_CRYSTAL_CONVERTING);
+		registration.addRecipeCatalyst(SpectrumItems.MIDNIGHT_SOLUTION_BUCKET, MIDNIGHT_SOLUTION_CONVERTING);
+		registration.addRecipeCatalyst(SpectrumItems.DRAGONROT_BUCKET, DRAGONROT_CONVERTING);
+		registration.addRecipeCatalyst(SpectrumBlocks.SPIRIT_INSTILLER, SPIRIT_INSTILLER);
+		registration.addRecipeCatalyst(SpectrumBlocks.COLOR_PICKER, INK_CONVERTING);
+		registration.addRecipeCatalyst(SpectrumBlocks.CRYSTALLARIEUM, CRYSTALLARIEUM);
+		registration.addRecipeCatalyst(SpectrumBlocks.CINDERHEARTH, CINDERHEARTH, RecipeTypes.BLASTING);
+		registration.addRecipeCatalyst(SpectrumBlocks.TITRATION_BARREL, TITRATION_BARREL);
 
-		registration.addRecipeCatalyst(new ItemStack(SpectrumItems.NATURES_STAFF), NATURES_STAFF);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.BLAZE_MOB_BLOCK), HEATING);
-		registration.addRecipeCatalyst(new ItemStack(SpectrumBlocks.POLAR_BEAR_MOB_BLOCK), FREEZING);
+		registration.addRecipeCatalyst(SpectrumItems.NATURES_STAFF, NATURES_STAFF);
+		registration.addRecipeCatalyst(SpectrumBlocks.BLAZE_MOB_BLOCK, HEATING);
+		registration.addRecipeCatalyst(SpectrumBlocks.POLAR_BEAR_MOB_BLOCK, FREEZING);
 	}
 
 	@Override

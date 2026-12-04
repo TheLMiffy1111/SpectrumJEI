@@ -22,7 +22,7 @@
 	},
 	"depends": {
 		"minecraft": ">=1.19- <1.19.3-",
-		"jei": "*",
+		"jei": ">=11.65-",
 		"jeidrawables": "*",
 		"spectrum": "*"
 	},
