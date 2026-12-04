@@ -49,6 +49,7 @@ public class SpiritInstillerRecipeCategory extends AbstractGatedRecipeCategory<S
 		addItem(builder, RecipeIngredientRole.CATALYST, 51, 18, new ItemStack(SpectrumBlocks.ITEM_BOWL_CALCITE), visible);
 		ItemStack stack = recipe.getResultItem(registryAccess());
 		addItem(builder, RecipeIngredientRole.OUTPUT, 105, 10, stack, JEIDrawables.OUTPUT_SLOT, visible);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

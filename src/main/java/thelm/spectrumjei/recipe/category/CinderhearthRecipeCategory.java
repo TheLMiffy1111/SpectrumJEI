@@ -48,6 +48,7 @@ public class CinderhearthRecipeCategory extends AbstractGatedRecipeCategory<Cind
 				acceptor.addItemStack(outputs.get(i).stack());
 			}
 		}
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

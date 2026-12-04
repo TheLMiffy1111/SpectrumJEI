@@ -58,6 +58,7 @@ public class EnchanterRecipeCategory extends AbstractGatedRecipeCategory<Enchant
 		addItem(builder, RecipeIngredientRole.INPUT, 3, 45, ingredients.get(7), JEIDrawables.SLOT, visible);
 		addItem(builder, RecipeIngredientRole.INPUT, 3, 19, ingredients.get(8), JEIDrawables.SLOT, visible);
 		addItem(builder, RecipeIngredientRole.OUTPUT, 113, 32, recipe.getResultItem(registryAccess()), JEIDrawables.OUTPUT_SLOT, visible);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

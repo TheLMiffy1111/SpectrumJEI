@@ -133,6 +133,7 @@ public class PedestalRecipeCategory extends AbstractGatedRecipeCategory<Pedestal
 			}
 		}
 		addItem(builder, RecipeIngredientRole.OUTPUT, 101, 19, recipe.getResultItem(registryAccess()), outputSlot, visible);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

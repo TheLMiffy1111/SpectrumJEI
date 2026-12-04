@@ -39,6 +39,7 @@ public class PrimordialFireBurningRecipeCategory extends AbstractGatedRecipeCate
 		PrimordialFireBurningRecipe recipe = recipeHolder.value();
 		addItem(builder, RecipeIngredientRole.INPUT, 29, 1, recipe.getIngredients().get(0), JEIDrawables.SLOT, visible);
 		addItem(builder, RecipeIngredientRole.OUTPUT, 87, 9, recipe.getResultItem(registryAccess()), JEIDrawables.OUTPUT_SLOT, visible);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

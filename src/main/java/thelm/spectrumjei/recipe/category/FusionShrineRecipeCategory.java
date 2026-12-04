@@ -52,6 +52,7 @@ public class FusionShrineRecipeCategory extends AbstractGatedRecipeCategory<Fusi
 			addItem(builder, RecipeIngredientRole.INPUT, startX + i * 18, 1, ingredients.get(i).getItems().toList(), JEIDrawables.SLOT, visible);
 		}
 		addItem(builder, RecipeIngredientRole.OUTPUT, 94, 26, recipe.getResultItem(registryAccess()), JEIDrawables.OUTPUT_SLOT, visible);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

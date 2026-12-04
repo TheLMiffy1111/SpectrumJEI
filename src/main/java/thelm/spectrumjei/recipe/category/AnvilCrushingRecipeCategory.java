@@ -49,6 +49,7 @@ public class AnvilCrushingRecipeCategory extends AbstractGatedRecipeCategory<Anv
 		addItem(builder, RecipeIngredientRole.INPUT, 32, 30, recipe.getIngredients().get(0), JEIDrawables.SLOT, visible);
 		addItem(builder, RecipeIngredientRole.CATALYST, 32, 10, new ItemStack(Items.ANVIL), visible);
 		addItem(builder, RecipeIngredientRole.OUTPUT, 105, 15, recipe.getResultItem(registryAccess()), JEIDrawables.OUTPUT_SLOT, visible);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

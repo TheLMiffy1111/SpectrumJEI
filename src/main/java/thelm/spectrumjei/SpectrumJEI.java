@@ -25,6 +25,7 @@ import de.dafuqs.spectrum.inventories.SpectrumMenuTypes;
 import de.dafuqs.spectrum.recipe.anvil_crushing.AnvilCrushingRecipe;
 import de.dafuqs.spectrum.recipe.cinderhearth.CinderhearthRecipe;
 import de.dafuqs.spectrum.recipe.color_picker.InkConvertingRecipe;
+import de.dafuqs.spectrum.recipe.crafting.GatedCraftingRecipe;
 import de.dafuqs.spectrum.recipe.crystallarieum.CrystallarieumRecipe;
 import de.dafuqs.spectrum.recipe.enchanter.EnchanterRecipe;
 import de.dafuqs.spectrum.recipe.enchanter.EnchantmentUpgradeRecipe;
@@ -56,6 +57,7 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -84,6 +86,7 @@ import thelm.spectrumjei.recipe.category.EnchanterRecipeCategory;
 import thelm.spectrumjei.recipe.category.EnchantmentUpgradeRecipeCategory;
 import thelm.spectrumjei.recipe.category.FluidConvertingRecipeCategory;
 import thelm.spectrumjei.recipe.category.FusionShrineRecipeCategory;
+import thelm.spectrumjei.recipe.category.GatedCraftingRecipeCategoryExtension;
 import thelm.spectrumjei.recipe.category.InkConvertingRecipeCategory;
 import thelm.spectrumjei.recipe.category.PedestalRecipeCategory;
 import thelm.spectrumjei.recipe.category.PotionWorkshopRecipeCategory;
@@ -190,6 +193,15 @@ public class SpectrumJEI implements IModPlugin {
 		registration.addRecipeCategories(new BlockConversionRecipeCategory(NATURES_STAFF, Component.translatable("item.spectrum.natures_staff"), SpectrumAdvancements.UNLOCK_NATURES_STAFF));
 		registration.addRecipeCategories(new BlockConversionWithChanceRecipeCategory(HEATING, Component.translatable("container.spectrum.rei.heating.title"), SpectrumAdvancements.UNLOCK_IDOLS));
 		registration.addRecipeCategories(new BlockConversionWithChanceRecipeCategory(FREEZING, Component.translatable("container.spectrum.rei.freezing.title"), SpectrumAdvancements.UNLOCK_IDOLS));
+	}
+
+	@Override
+	public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration) {
+		if(checkDisabled()) {
+			return;
+		}
+
+		registration.getCraftingCategory().addExtension(GatedCraftingRecipe.class, new GatedCraftingRecipeCategoryExtension());
 	}
 
 	@Override

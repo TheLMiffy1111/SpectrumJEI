@@ -88,6 +88,7 @@ public class EnchantmentUpgradeRecipeCategory extends AbstractGatedRecipeCategor
 		invisibleInputs.addItemStacks(IntStream.range(1, recipe.getLevelCap()).mapToObj(levelToBook(recipe.getEnchantment())).toList());
 		recipe.getLevelData().forEach(data -> invisibleInputs.addIngredients(data.ingredient()));
 		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(IntStream.rangeClosed(2, recipe.getLevelCap()).mapToObj(levelToBook(recipe.getEnchantment())).toList());
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

@@ -34,6 +34,7 @@ public class InkConvertingRecipeCategory extends AbstractGatedRecipeCategory<Ink
 		boolean visible = isVisible(recipeHolder);
 		InkConvertingRecipe recipe = recipeHolder.value();
 		addItem(builder, RecipeIngredientRole.INPUT, 1, 2, recipe.getIngredients().get(0), JEIDrawables.SLOT, visible);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

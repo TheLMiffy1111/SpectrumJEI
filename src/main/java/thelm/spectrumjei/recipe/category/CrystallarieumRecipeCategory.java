@@ -70,6 +70,7 @@ public class CrystallarieumRecipeCategory extends AbstractGatedRecipeCategory<Cr
 			int x = 53 + i * 18;
 			addItem(builder, RecipeIngredientRole.CATALYST, x, 39, additives.get(i).ingredient(), JEIDrawables.SLOT, visible);
 		}
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

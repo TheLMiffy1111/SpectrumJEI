@@ -37,6 +37,7 @@ public class DescriptiveGatedRecipeCategory<R extends DescriptiveGatedRecipe<?>>
 		ItemStack stack = new ItemStack(recipe.getItem());
 		addItem(builder, RecipeIngredientRole.INPUT, 60, 1, stack, JEIDrawables.SLOT, visible);
 		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStack(stack);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

@@ -30,6 +30,7 @@ public class FluidConvertingRecipeCategory<R extends FluidConvertingRecipe> exte
 		R recipe = recipeHolder.value();
 		addItem(builder, RecipeIngredientRole.INPUT, 30, 5, recipe.getIngredients().get(0), JEIDrawables.SLOT, visible);
 		addItem(builder, RecipeIngredientRole.OUTPUT, 86, 5, recipe.getResultItem(registryAccess()), JEIDrawables.OUTPUT_SLOT, visible);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "thelm.spectrumjei.mixin",
+	"target": "@env(DEFAULT)",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"CraftingRecipeCategoryMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

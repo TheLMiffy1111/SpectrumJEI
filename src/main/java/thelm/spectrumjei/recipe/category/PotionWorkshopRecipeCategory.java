@@ -47,6 +47,7 @@ public class PotionWorkshopRecipeCategory<R extends PotionWorkshopRecipe> extend
 		addItem(builder, RecipeIngredientRole.INPUT, 13, 25, ingredients.get(3).getItems().toList(), JEIDrawables.SLOT, visible);
 		addItem(builder, RecipeIngredientRole.INPUT, 49, 25, ingredients.get(4).getItems().toList(), JEIDrawables.SLOT, visible);
 		addItem(builder, RecipeIngredientRole.OUTPUT, 107, 25, recipe.getResultItem(registryAccess()), JEIDrawables.SLOT, visible);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override

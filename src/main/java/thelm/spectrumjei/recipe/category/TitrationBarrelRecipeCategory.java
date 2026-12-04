@@ -68,6 +68,7 @@ public class TitrationBarrelRecipeCategory extends AbstractGatedRecipeCategory<I
 			outputVariations = List.of(recipe.getResultItem(registryAccess()));
 		}
 		addItem(builder, RecipeIngredientRole.OUTPUT, 105, 10, outputVariations, JEIDrawables.OUTPUT_SLOT, visible);
+		builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.getAdditionalResults());
 	}
 
 	@Override
