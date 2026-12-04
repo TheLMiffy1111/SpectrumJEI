@@ -136,7 +136,7 @@ dependencies {
 
 	// JEI
 	implementation("net.mezzdev.config:mezz_config-1.21.1-neoforge:0.7.1") {transitive = false}
-	implementation("mezz.jei:jei-1.21.1-neoforge:19.57.0.450") {transitive = false}
+	implementation("mezz.jei:jei-1.21.1-neoforge:19.76.1.484") {transitive = false}
 	include(implementation("thelm.jeidrawables:JEIDrawables-NeoForge:21.1.7"))
 
 	// Spectrum Dependencies
