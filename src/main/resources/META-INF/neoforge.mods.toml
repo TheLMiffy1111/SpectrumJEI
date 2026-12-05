@@ -22,7 +22,7 @@ issueTrackerURL = "https://github.com/TheLMiffy1111/SpectrumJEI/issues"
 
 [[dependencies.spectrumjei]]
 	modId = "jei"
-	versionRange = "[19.54)"
+	versionRange = "[19.54,)"
 	type = "required"
 
 [[dependencies.spectrumjei]]
